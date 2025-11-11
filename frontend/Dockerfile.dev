@@ -1,0 +1,27 @@
+# Development Dockerfile for frontend
+# Uses volume mounts for hot-reloading with Vite
+FROM node:20-alpine
+
+WORKDIR /app
+
+# Copy package files
+COPY package*.json ./
+
+# Install all dependencies (including dev dependencies)
+RUN npm install
+
+# Copy config files needed for Vite to work properly
+# These are copied during build, but volume mounts will override them for hot-reloading
+COPY tsconfig.json ./
+COPY tsconfig.node.json ./
+COPY vite.config.ts ./
+COPY index.html ./
+
+# Copy .env file if it exists (for Vite environment variables)
+COPY .env* ./
+
+# Expose Vite dev server port
+EXPOSE 5173
+
+# Default command (can be overridden in docker-compose)
+CMD ["npm", "run", "dev", "--", "--host", "0.0.0.0", "--port", "5173"]

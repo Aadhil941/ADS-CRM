@@ -1,0 +1,60 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e2]:
+  - generic [ref=e4]:
+    - generic [ref=e5]:
+      - heading "Customer Account Management" [level=1] [ref=e6]
+      - button "Add New Account" [ref=e7] [cursor=pointer]:
+        - img [ref=e9]
+        - text: Add New Account
+    - table [ref=e12]:
+      - rowgroup [ref=e13]:
+        - row "Name Email Phone Location Date Created Actions" [ref=e14]:
+          - columnheader "Name" [ref=e15]
+          - columnheader "Email" [ref=e16]
+          - columnheader "Phone" [ref=e17]
+          - columnheader "Location" [ref=e18]
+          - columnheader "Date Created" [ref=e19]
+          - columnheader "Actions" [ref=e20]
+      - rowgroup [ref=e21]:
+        - row "Ruwan fredly ruwan@mail.com N/A N/A Nov 11, 2025, 07:32 AM View customer Edit customer Delete customer" [ref=e22]:
+          - cell "Ruwan fredly" [ref=e23]:
+            - paragraph [ref=e24]: Ruwan fredly
+          - cell "ruwan@mail.com" [ref=e25]
+          - cell "N/A" [ref=e26]:
+            - generic [ref=e28]: N/A
+          - cell "N/A" [ref=e29]:
+            - generic [ref=e31]: N/A
+          - cell "Nov 11, 2025, 07:32 AM" [ref=e32]
+          - cell "View customer Edit customer Delete customer" [ref=e33]:
+            - generic [ref=e34]:
+              - button "View customer" [ref=e35] [cursor=pointer]:
+                - img [ref=e36]
+              - button "Edit customer" [ref=e38] [cursor=pointer]:
+                - img [ref=e39]
+              - button "Delete customer" [ref=e41] [cursor=pointer]:
+                - img [ref=e42]
+  - generic [ref=e44]:
+    - generic [ref=e45] [cursor=pointer]:
+      - alert [ref=e46]:
+        - img [ref=e48]
+        - generic [ref=e50]: Customer account created successfully
+      - button "close" [ref=e51]:
+        - img [ref=e52]
+      - progressbar "notification timer" [ref=e54]
+    - generic [ref=e55] [cursor=pointer]:
+      - alert [ref=e56]:
+        - img [ref=e58]
+        - generic [ref=e60]: Customer account updated successfully
+      - button "close" [ref=e61]:
+        - img [ref=e62]
+      - progressbar "notification timer" [ref=e64]
+    - generic [ref=e65] [cursor=pointer]:
+      - alert [ref=e66]:
+        - img [ref=e68]
+        - generic [ref=e70]: Customer account deleted successfully
+      - button "close" [ref=e71]:
+        - img [ref=e72]
+      - progressbar "notification timer" [ref=e74]
+```

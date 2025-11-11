@@ -1,0 +1,105 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e1]:
+  - generic [ref=e4]:
+    - generic [ref=e5]:
+      - heading [level=1] [ref=e6]: Customer Account Management
+      - button [ref=e7] [cursor=pointer]:
+        - img [ref=e9]
+        - text: Add New Account
+    - table [ref=e12]:
+      - rowgroup [ref=e13]:
+        - row [ref=e14]:
+          - columnheader [ref=e15]: Name
+          - columnheader [ref=e16]: Email
+          - columnheader [ref=e17]: Phone
+          - columnheader [ref=e18]: Location
+          - columnheader [ref=e19]: Date Created
+          - columnheader [ref=e20]: Actions
+      - rowgroup [ref=e21]:
+        - row [ref=e22]:
+          - cell [ref=e23]:
+            - paragraph [ref=e24]: Ruwan fredly
+          - cell [ref=e25]: ruwan@mail.com
+          - cell [ref=e26]:
+            - generic [ref=e28]: N/A
+          - cell [ref=e29]:
+            - generic [ref=e31]: N/A
+          - cell [ref=e32]: Nov 11, 2025, 07:32 AM
+          - cell [ref=e33]:
+            - generic [ref=e34]:
+              - button [ref=e35] [cursor=pointer]:
+                - img [ref=e36]
+              - button [ref=e38] [cursor=pointer]:
+                - img [ref=e39]
+              - button [ref=e41] [cursor=pointer]:
+                - img [ref=e42]
+  - dialog "Create New Customer Account" [ref=e46]:
+    - heading "Create New Customer Account" [level=2] [ref=e47]:
+      - generic [ref=e48]: Create New Customer Account
+    - separator [ref=e49]
+    - generic [ref=e50]:
+      - generic [ref=e53]:
+        - generic [ref=e55]:
+          - generic [ref=e56]:
+            - text: First Name
+            - generic [ref=e57]: "*"
+          - generic [ref=e58]:
+            - textbox "First Name" [active] [ref=e59]
+            - group:
+              - generic: First Name *
+          - paragraph [ref=e60]
+        - generic [ref=e62]:
+          - generic:
+            - text: Last Name
+            - generic: "*"
+          - generic [ref=e63]:
+            - textbox "Last Name" [ref=e64]
+            - group:
+              - generic: Last Name *
+          - paragraph [ref=e65]
+        - generic [ref=e67]:
+          - generic:
+            - text: Email
+            - generic: "*"
+          - generic [ref=e68]:
+            - textbox "Email" [ref=e69]
+            - group:
+              - generic: Email *
+          - paragraph [ref=e70]
+        - generic [ref=e72]:
+          - generic: Phone Number
+          - generic [ref=e73]:
+            - textbox "Phone Number" [ref=e74]
+            - group:
+              - generic: Phone Number
+        - generic [ref=e76]:
+          - generic: Address
+          - generic [ref=e77]:
+            - textbox "Address" [ref=e78]
+            - group:
+              - generic: Address
+        - generic [ref=e80]:
+          - generic: City
+          - generic [ref=e81]:
+            - textbox "City" [ref=e82]
+            - group:
+              - generic: City
+        - generic [ref=e84]:
+          - generic: State
+          - generic [ref=e85]:
+            - textbox "State" [ref=e86]
+            - group:
+              - generic: State
+        - generic [ref=e88]:
+          - generic: Country
+          - generic [ref=e89]:
+            - textbox "Country" [ref=e90]
+            - group:
+              - generic: Country
+      - separator [ref=e91]
+      - generic [ref=e92]:
+        - button "Cancel" [ref=e93] [cursor=pointer]: Cancel
+        - button "Create" [ref=e94] [cursor=pointer]: Create
+```

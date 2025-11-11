@@ -1,0 +1,54 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e4]:
+  - generic [ref=e5]:
+    - heading "Customer Account Management" [level=1] [ref=e6]
+    - button "Add New Account" [ref=e7] [cursor=pointer]:
+      - img [ref=e9]
+      - text: Add New Account
+  - table [ref=e12]:
+    - rowgroup [ref=e13]:
+      - row "Name Email Phone Location Date Created Actions" [ref=e14]:
+        - columnheader "Name" [ref=e15]
+        - columnheader "Email" [ref=e16]
+        - columnheader "Phone" [ref=e17]
+        - columnheader "Location" [ref=e18]
+        - columnheader "Date Created" [ref=e19]
+        - columnheader "Actions" [ref=e20]
+    - rowgroup [ref=e21]:
+      - row "Test User loading-test-1762829184682-173@e2e-test.com N/A N/A Nov 11, 2025, 08:16 AM View customer Edit customer Delete customer" [ref=e22]:
+        - cell "Test User" [ref=e23]:
+          - paragraph [ref=e24]: Test User
+        - cell "loading-test-1762829184682-173@e2e-test.com" [ref=e25]
+        - cell "N/A" [ref=e26]:
+          - generic [ref=e28]: N/A
+        - cell "N/A" [ref=e29]:
+          - generic [ref=e31]: N/A
+        - cell "Nov 11, 2025, 08:16 AM" [ref=e32]
+        - cell "View customer Edit customer Delete customer" [ref=e33]:
+          - generic [ref=e34]:
+            - button "View customer" [ref=e35] [cursor=pointer]:
+              - img [ref=e36]
+            - button "Edit customer" [ref=e38] [cursor=pointer]:
+              - img [ref=e39]
+            - button "Delete customer" [ref=e41] [cursor=pointer]:
+              - img [ref=e42]
+      - row "Ruwan fredly ruwan@mail.com N/A N/A Nov 11, 2025, 07:32 AM View customer Edit customer Delete customer" [ref=e44]:
+        - cell "Ruwan fredly" [ref=e45]:
+          - paragraph [ref=e46]: Ruwan fredly
+        - cell "ruwan@mail.com" [ref=e47]
+        - cell "N/A" [ref=e48]:
+          - generic [ref=e50]: N/A
+        - cell "N/A" [ref=e51]:
+          - generic [ref=e53]: N/A
+        - cell "Nov 11, 2025, 07:32 AM" [ref=e54]
+        - cell "View customer Edit customer Delete customer" [ref=e55]:
+          - generic [ref=e56]:
+            - button "View customer" [ref=e57] [cursor=pointer]:
+              - img [ref=e58]
+            - button "Edit customer" [ref=e60] [cursor=pointer]:
+              - img [ref=e61]
+            - button "Delete customer" [ref=e63] [cursor=pointer]:
+              - img [ref=e64]
+```

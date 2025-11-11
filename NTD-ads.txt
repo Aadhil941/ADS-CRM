@@ -1,0 +1,101 @@
+-Functional Requirements -:
+  - Display a list of all customer accounts.
+  - Display single record in modal (individual view).
+  - Allow the creation of new customer accounts
+  - Enable updating existing customer accounts
+  - Support the deletion of customer accounts
+
+-Data Model
+
+Each customer account should have the following 10 fields:
+
+1. Account ID - Auto-generated primary key (UUID or serial)
+
+2. First Name - String (Required)
+
+3. Last Name - String (Required)
+
+4. Email - String (Required, unique)
+
+5. Phone Number - String (Optional)
+
+6. Address - String (Optional)
+
+7. City - String (Optional)
+
+8. State - String (Optional)
+
+9. Country - String (Optional)
+
+10. Date Created - Timestamp (Auto-generated)
+
+
+
+-Frontend (React)
+  - update with customer component with modal and list parts with relevant logic.
+  - create a shared folder for common functionalities.
+  - Use hooks
+  - use performance optimization
+  - update the best and clear UI 
+  - use or install external react supported libraries if needed for better UI
+  - Display all customer accounts in a nice table
+  - Add New Account" functionality with button 
+  - Edit/Update functionality (modal), data should fetch correctly by sending an api
+  - Delete with confirmation. (use external lib for confirmation pop up)
+  - Form validation for required fields and display the error messages.
+  - Loading states and error handling. (use external libraries if needed)
+
+
+-Backend (Node/TS)
+  -- Implement a Repository pattern for data access layer
+  -- Create a Service layer for business logic and validation
+  -- Use dependency injection or a modular architecture
+  -- Implement proper error handling and validation middleware
+  -- Use environment variables for configuration (.env file)
+
+-DB (PostgreSQL)
+  - use proper naming convention when creating migrations/tables
+  - database migration -> using a migration tool like Knex,js
+  - Include proper indexes 
+  - Use connection pooling for efficient database access
+  - Add Advanced PostgreSQL features on needed (triggers, full-text search)
+
+- install relevant dependencies needed in frontend and backend
+- Need clearn readable well-documented code
+- Check imports whether imported from correct place
+- Check Type safe both in react and node
+- Proper error handling in frontend and backend
+- Include README file with both frontend, backend instructions
+   - Setup instructions with docker (recomended) & manuall
+   - How to run the application
+   - How to run tests
+   - Database setup/migration steps
+   - Brief explanation of your Al workflow
+- Dockerize the frontend and backend application 
+   - create for production and development
+
+
+########
+--Unit and end-to-end testing (Vitest, Playwright).
+  -- Write unit tests using Vitest for:
+    - Service layer business logic
+    - Repository layer data operations
+    - API endpoint handlers
+
+...
+   -- Implement end-to-end tests using Playwright for:
+    - Complete CRUD workflows
+    - Form validation scenarios
+    - Error handling paths
+
+
+
+########
+- Review the code
+- init git
+- commit code
+
+########
+- Create a API documentation in Swagger
+-- CI/CD pipeline configuration
+

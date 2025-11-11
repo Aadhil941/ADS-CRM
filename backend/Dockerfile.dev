@@ -1,0 +1,35 @@
+# Development Dockerfile for backend
+# Uses volume mounts for hot-reloading
+FROM node:20-alpine
+
+WORKDIR /app
+
+# Copy package files
+COPY package*.json ./
+
+# Install all dependencies (including dev dependencies)
+RUN npm install
+
+# Install ts-node and typescript for running migrations
+RUN npm install ts-node typescript
+
+# Copy .env file if it exists
+COPY .env* ./
+
+# Copy source code (needed for migrations)
+COPY src ./src
+
+# Expose port
+EXPOSE 3001
+
+# Create startup script that runs migrations then starts dev server
+RUN echo '#!/bin/sh' > /app/start-dev.sh && \
+    echo 'echo "Running database migrations..."' >> /app/start-dev.sh && \
+    echo 'npm run migrate || echo "Migrations completed or skipped"' >> /app/start-dev.sh && \
+    echo 'echo "Starting development server with file watching..."' >> /app/start-dev.sh && \
+    echo 'exec npm run dev' >> /app/start-dev.sh && \
+    chmod +x /app/start-dev.sh
+
+# Use startup script
+CMD ["/app/start-dev.sh"]
+
