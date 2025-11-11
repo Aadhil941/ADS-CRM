@@ -1,0 +1,42 @@
+# Docker Compose configuration for Jenkins CI/CD Server
+# This setup includes Jenkins with Docker support for building images
+# On Windows with Docker Desktop, the Docker socket is available at //var/run/docker.sock
+
+services:
+  jenkins:
+    build:
+      context: ./jenkins
+      dockerfile: Dockerfile
+    container_name: jenkins_server
+    user: root
+    ports:
+      - "8080:8080"
+      - "50000:50000"
+    volumes:
+      # Jenkins data persistence
+      - jenkins_home:/var/jenkins_home
+      # Mount Docker socket to allow Jenkins to build Docker images
+      # On Windows with Docker Desktop, use //var/run/docker.sock
+      - //var/run/docker.sock:/var/run/docker.sock
+    environment:
+      - JAVA_OPTS=-Djenkins.install.runSetupWizard=false
+      - JENKINS_OPTS=--httpPort=8080
+    networks:
+      - jenkins-network
+    restart: unless-stopped
+    # Health check
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8080/login || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+
+volumes:
+  jenkins_home:
+    driver: local
+
+networks:
+  jenkins-network:
+    driver: bridge
+

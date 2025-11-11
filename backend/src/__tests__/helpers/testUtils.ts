@@ -33,7 +33,7 @@ export class TestUtils {
    * Create a mock Express NextFunction
    */
   static createMockNext(): NextFunction {
-    return vi.fn() as NextFunction;
+    return vi.fn() as unknown as NextFunction;
   }
 
   /**

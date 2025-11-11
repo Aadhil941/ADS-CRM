@@ -39,154 +39,180 @@ A full-stack customer account management system built with React, Node.js, TypeS
 
 ## Prerequisites
 
-- Docker and Docker Compose (recommended)
-- OR Node.js 20+ and PostgreSQL 15+ (for manual setup)
+- **Docker Setup**: Docker and Docker Compose
+- **Manual Setup**: Node.js 20+ and PostgreSQL 15+
 
-## Quick Start with Docker
+---
 
-### Development Mode (Recommended for Active Development)
+## Quick Start Guide
 
-For development with **hot-reloading** (no rebuild needed after changes):
+Choose your preferred method to get started:
 
-1. **Clone the repository**
-   ```bash
-   git clone <repository-url>
-   cd ADSoftware
-   ```
+| Method | Best For | Setup Time |
+|--------|----------|------------|
+| [Docker - Development Mode](#docker-development-mode) | Active development with hot-reloading | ~5 minutes |
+| [Docker - Production Mode](#docker-production-mode) | Testing production builds | ~5 minutes |
+| [Manual Setup](#manual-setup-without-docker) | Development without Docker | ~10 minutes |
 
-2. **Configure environment variables (Optional)**
-   
-   For custom configuration, create `.env` files from the examples:
-   
-   **Backend** (`backend/.env`):
-   ```bash
-   cp backend/.env.example backend/.env
-   ```
-   Edit `backend/.env` if needed. For Docker dev mode, keep `DB_HOST=postgres`.
-   
-   **Frontend** (`frontend/.env`):
-   ```bash
-   cp frontend/.env.example frontend/.env
-   ```
-   Edit `frontend/.env` if needed (default: `VITE_API_BASE_URL=http://localhost:3001`).
-   
-   **Quick setup (copy both at once):**
-   ```bash
-   cp backend/.env.example backend/.env && cp frontend/.env.example frontend/.env
-   ```
+---
 
-3. **Start development environment**
-   ```bash
-   # First time: build images
-   docker-compose -f docker-compose.dev.yml up --build
-   
-   # Subsequent starts: no rebuild needed
-   docker-compose -f docker-compose.dev.yml up
-   ```
+## How to Run the Application
 
-4. **Access the application**
-   - **Frontend**: http://localhost:5173 (Vite dev server with Hot Module Replacement)
-   - **Backend API**: http://localhost:3001 (auto-reloads on file changes)
-   - **Backend Health Check**: http://localhost:3001/health
-   - **Database**: localhost:5432
+### 🐳 Docker Setup (Recommended)
 
-5. **Development benefits**
-   - ✅ **No rebuild needed** - changes reflect immediately
-   - ✅ **Hot Module Replacement** - frontend updates instantly
-   - ✅ **Auto-reload** - backend restarts on file changes
-   - ✅ **Same Docker environment** as production
+Docker setup is the easiest way to run the application as it handles all dependencies and configurations automatically.
 
-6. **Stop services**
-   ```bash
-   docker-compose -f docker-compose.dev.yml down
-   ```
+#### Step 1: Clone the Repository
 
-### Production Mode (For Testing Production Build)
+```bash
+git clone <repository-url>
+cd ADSoftware
+```
 
-For production-like testing (requires rebuild after changes):
+#### Step 2: Configure Environment Variables (Optional)
 
-1. **Clone the repository**
-   ```bash
-   git clone <repository-url>
-   cd ADSoftware
-   ```
+For custom configuration, create `.env` files from the examples:
 
-2. **Configure environment variables (Optional)**
-   
-   For custom configuration, create `.env` files from the examples:
-   
-   **Backend** (`backend/.env`):
-   ```bash
-   cp backend/.env.example backend/.env
-   ```
-   Edit `backend/.env` if you need to override default values.
-   - For **Docker**: Change `DB_HOST=postgres` (use service name)
-   - For **Local Development**: Keep `DB_HOST=localhost`
-   
-   **Frontend** (`frontend/.env`):
-   ```bash
-   cp frontend/.env.example frontend/.env
-   ```
-   Edit `frontend/.env` to set the API URL (default: `http://localhost:3001`).
-   
-   **Quick setup (copy both at once):**
-   ```bash
-   cp backend/.env.example backend/.env && cp frontend/.env.example frontend/.env
-   ```
-   
-   **Note**: If you don't create `.env` files, docker-compose.yml will use default values. The `.env.example` files are provided as templates.
+**Backend** (`backend/.env`):
+```bash
+cp backend/.env.example backend/.env
+```
+Edit `backend/.env` if needed. For Docker dev mode, keep `DB_HOST=postgres`.
 
-3. **Start all services**
-   ```bash
-   # Build and start all services (database, backend, frontend)
-   docker-compose up -d --build
-   ```
-   
-   This command will:
-   - Pull PostgreSQL image
-   - Build backend and frontend Docker images
-   - Start PostgreSQL database
-   - Run database migrations automatically
-   - Start backend server
-   - Start frontend server
+**Frontend** (`frontend/.env`):
+```bash
+cp frontend/.env.example frontend/.env
+```
+Edit `frontend/.env` if needed (default: `VITE_API_BASE_URL=http://localhost:3001`).
 
-4. **Verify services are running**
-   ```bash
-   # Check service status
-   docker-compose ps
-   
-   # Check backend logs
-   docker-compose logs backend
-   
-   # Check frontend logs
-   docker-compose logs frontend
-   ```
+**Quick setup (copy both at once):**
+```bash
+cp backend/.env.example backend/.env && cp frontend/.env.example frontend/.env
+```
 
-5. **Access the application**
-   - **Frontend**: http://localhost
-   - **Backend API**: http://localhost:3001
-   - **Backend Health Check**: http://localhost:3001/health
-   - **Database**: localhost:5432
+#### Step 3: Choose Your Docker Mode
 
-6. **Stop services**
-   ```bash
-   docker-compose down
-   ```
-   
-   To remove volumes (database data):
-   ```bash
-   docker-compose down -v
-   ```
+We have **two Docker Compose files** for different purposes:
 
-The Docker setup automatically:
+| File | Purpose | Use Case |
+|------|---------|----------|
+| `docker-compose.dev.yml` | Development with hot-reloading | Active development |
+| `docker-compose.yml` | Production-like build | Testing production builds |
+
+---
+
+### Docker Development Mode
+
+**File:** `docker-compose.dev.yml`  
+**Best for:** Active development with hot-reloading and instant updates
+
+#### Start Development Environment
+
+```bash
+# First time: build images
+docker-compose -f docker-compose.dev.yml up --build
+
+# Subsequent starts: no rebuild needed
+docker-compose -f docker-compose.dev.yml up
+```
+
+#### Access the Application
+
+- **Frontend**: http://localhost:5173 (Vite dev server with Hot Module Replacement)
+- **Backend API**: http://localhost:3001 (auto-reloads on file changes)
+- **Backend Health Check**: http://localhost:3001/health
+- **Swagger API Docs**: http://localhost:3001/api-docs (see [Swagger Documentation](#swagger-api-documentation))
+- **Database**: localhost:5432
+
+#### Development Mode Benefits
+
+- ✅ **No rebuild needed** - changes reflect immediately
+- ✅ **Hot Module Replacement** - frontend updates instantly
+- ✅ **Auto-reload** - backend restarts on file changes
+- ✅ **Volume mounts** - source code mounted for live editing
+- ✅ **Same Docker environment** as production
+
+#### Stop Development Environment
+
+```bash
+docker-compose -f docker-compose.dev.yml down
+```
+
+**To remove volumes (database data):**
+```bash
+docker-compose -f docker-compose.dev.yml down -v
+```
+
+---
+
+### Docker Production Mode
+
+**File:** `docker-compose.yml`  
+**Best for:** Testing production builds and deployment verification
+
+#### Start Production Environment
+
+```bash
+# Build and start all services (database, backend, frontend)
+docker-compose up -d --build
+```
+
+This command will:
+- Pull PostgreSQL image
+- Build backend and frontend Docker images
+- Start PostgreSQL database
+- Run database migrations automatically
+- Start backend server
+- Start frontend server
+
+#### Access the Application
+
+- **Frontend**: http://localhost (port 80)
+- **Backend API**: http://localhost:3001
+- **Backend Health Check**: http://localhost:3001/health
+- **Swagger API Docs**: http://localhost:3001/api-docs (see [Swagger Documentation](#swagger-api-documentation))
+- **Database**: localhost:5432
+
+#### Verify Services are Running
+
+```bash
+# Check service status
+docker-compose ps
+
+# Check backend logs
+docker-compose logs backend
+
+# Check frontend logs
+docker-compose logs frontend
+
+# Check all logs
+docker-compose logs -f
+```
+
+#### Stop Production Environment
+
+```bash
+docker-compose down
+```
+
+**To remove volumes (database data):**
+```bash
+docker-compose down -v
+```
+
+**Note:** The Docker setup automatically:
 - Creates PostgreSQL database
 - Runs database migrations on backend startup
 - Builds and starts the backend server
 - Builds and serves the frontend
 
-## Manual Setup
+---
 
-### Backend Setup
+### Manual Setup (Without Docker)
+
+If you prefer to run the application without Docker, follow these steps:
+
+#### Step 1: Backend Setup
 
 1. **Navigate to backend directory**
    ```bash
@@ -221,14 +247,14 @@ The Docker setup automatically:
    createdb customer_accounts_db
    ```
 
-5. **Run migrations**
+5. **Run database migrations** (See [Database Setup/Migration Steps](#database-setupmigration-steps) section below)
    ```bash
    npm run migrate
    ```
 
-6. **Start the server**
+6. **Start the backend server**
    ```bash
-   # Development mode
+   # Development mode (with auto-reload)
    npm run dev
 
    # Production mode
@@ -236,9 +262,11 @@ The Docker setup automatically:
    npm start
    ```
 
-### Frontend Setup
+The backend will start on `http://localhost:3001` (or the port specified in `.env`).
 
-1. **Navigate to frontend directory**
+#### Step 2: Frontend Setup
+
+1. **Navigate to frontend directory** (in a new terminal)
    ```bash
    cd frontend
    ```
@@ -262,15 +290,63 @@ The Docker setup automatically:
    npm run dev
    ```
 
-5. **Build for production**
+5. **Access the application**
+   - **Frontend**: http://localhost:5173
+   - **Backend API**: http://localhost:3001
+   - **Backend Health Check**: http://localhost:3001/health
+   - **Swagger API Documentation**: http://localhost:3001/api-docs (see [Swagger Documentation](#swagger-api-documentation))
+
+6. **Build for production** (optional)
    ```bash
    npm run build
    npm run preview
    ```
 
-## Database Migrations
+#### Quick Reference: Manual Setup Commands
 
-### Running Migrations
+```bash
+# Terminal 1: Start Backend
+cd backend
+npm install
+cp .env.example .env
+# Edit .env with your database credentials
+createdb customer_accounts_db
+npm run migrate
+npm run dev
+
+# Terminal 2: Start Frontend
+cd frontend
+npm install
+cp .env.example .env
+npm run dev
+```
+
+---
+
+## Database Setup/Migration Steps
+
+This section covers all database-related operations including initial setup, running migrations, creating new migrations, and managing the database.
+
+### Step 1: Initial Database Setup
+
+**With Docker:**
+The database is automatically created and migrations run when you start Docker containers. No manual setup needed.
+
+**Manual Setup:**
+1. **Create PostgreSQL database:**
+   ```bash
+   createdb customer_accounts_db
+   ```
+
+2. **Run initial migrations:**
+   ```bash
+   cd backend
+   npm run migrate
+   ```
+
+### Step 2: Running Migrations
+
+Migrations are used to create and update database schema. Run migrations after pulling new changes or when setting up the database.
 
 **With Docker:**
 ```bash
@@ -287,7 +363,11 @@ cd backend
 npm run migrate
 ```
 
-### Creating New Migrations
+**Note:** Migrations run automatically when starting Docker containers in production mode.
+
+### Step 3: Creating New Migrations
+
+When you need to modify the database schema, create a new migration file.
 
 **With Docker:**
 ```bash
@@ -300,7 +380,17 @@ cd backend
 npm run migrate:make migration_name
 ```
 
-### Rolling Back Migrations
+**Example:**
+```bash
+# Creates a new migration file in backend/src/migrations/
+npm run migrate:make add_customer_notes_column
+```
+
+After creating the migration file, edit it to add your schema changes, then run the migration using Step 2 above.
+
+### Step 4: Rolling Back Migrations
+
+If you need to undo the last migration:
 
 **With Docker:**
 ```bash
@@ -313,26 +403,110 @@ cd backend
 npm run migrate:rollback
 ```
 
-### Accessing Database Directly
+### Step 5: Accessing Database Directly
 
-You can access the PostgreSQL database directly using:
+You can access the PostgreSQL database directly for debugging or manual queries.
 
+**With Docker:**
 ```bash
-# Connect to PostgreSQL
+# Connect to PostgreSQL interactive shell
 docker-compose exec postgres psql -U postgres -d customer_accounts_db
 
-# Run SQL queries
+# Run a single SQL query
 docker-compose exec postgres psql -U postgres -d customer_accounts_db -c "SELECT * FROM customer_accounts;"
 
 # List all tables
 docker-compose exec postgres psql -U postgres -d customer_accounts_db -c "\dt"
+
+# View table structure
+docker-compose exec postgres psql -U postgres -d customer_accounts_db -c "\d customer_accounts"
 ```
 
-## API Documentation
+**Manual Setup:**
+```bash
+# Connect to PostgreSQL
+psql -U postgres -d customer_accounts_db
 
-### Base URL
-- Development: `http://localhost:3001/api`
-- Production: Configure via environment variables
+# Or using connection string
+psql postgresql://postgres:postgres@localhost:5432/customer_accounts_db
+```
+
+### Migration Best Practices
+
+- ✅ Always create a new migration for schema changes (don't edit existing migrations)
+- ✅ Test migrations in development before applying to production
+- ✅ Review migration files before running them
+- ✅ Keep migrations focused on a single change when possible
+- ✅ Use descriptive migration names (e.g., `add_email_index_to_customers`)
+
+---
+
+## Swagger API Documentation
+
+### 🚀 Interactive API Documentation
+
+The API includes comprehensive Swagger/OpenAPI documentation that provides an interactive interface for testing and exploring all endpoints.
+
+### How to Access Swagger
+
+Swagger is automatically available when the backend server is running. The URL depends on your setup:
+
+#### Docker Development Mode
+- **Swagger UI**: http://localhost:3001/api-docs
+- **Health Check**: http://localhost:3001/health
+- **API Base URL**: http://localhost:3001/api
+
+#### Docker Production Mode
+- **Swagger UI**: http://localhost:3001/api-docs
+- **Health Check**: http://localhost:3001/health
+- **API Base URL**: http://localhost:3001/api
+
+#### Manual Setup
+- **Swagger UI**: http://localhost:3001/api-docs (or your configured PORT)
+- **Health Check**: http://localhost:3001/health
+- **API Base URL**: http://localhost:3001/api
+
+### Quick Start Guide
+
+1. **Start the backend server** (using any method above)
+
+2. **Open Swagger UI in your browser:**
+   ```
+   http://localhost:3001/api-docs
+   ```
+
+3. **Explore and test endpoints:**
+   - Browse available endpoints in the Swagger UI
+   - Click "Try it out" on any endpoint
+   - Fill in request parameters and execute
+   - View the response directly in the interface
+
+### Swagger Features
+
+The Swagger documentation provides:
+- ✅ **Interactive API Testing** - Test endpoints directly from the browser
+- ✅ **Complete Endpoint Descriptions** - Detailed documentation for all endpoints
+- ✅ **Request/Response Schemas** - Full schema definitions with examples
+- ✅ **Try-It-Out Functionality** - Execute API calls and see responses in real-time
+- ✅ **Error Response Documentation** - Complete error response formats
+- ✅ **OpenAPI 3.0 Specification** - Standard-compliant API documentation
+
+### Troubleshooting
+
+If Swagger is not accessible:
+- Ensure the backend server is running
+- Check the backend logs for any errors
+- Verify the port matches your configuration (default: 3001)
+- Check firewall/network settings
+
+### API Base URL
+
+The API base URL depends on your setup:
+
+- **Docker (Dev/Prod)**: `http://localhost:3001/api`
+- **Manual Setup**: `http://localhost:3001/api` (default port, configurable via `PORT` in `backend/.env`)
+
+**Note:** The default port is 3001. You can change it by setting the `PORT` environment variable in `backend/.env` file. When using Docker, the port is configured in `docker-compose.yml` or `docker-compose.dev.yml`.
 
 ### Endpoints
 
@@ -517,42 +691,84 @@ docker-compose up -d --build
    - Update migration file
    - Run migration: `npm run migrate`
 
-## Testing
+---
 
-### Backend Tests
+## How to Run Tests
+
+This section provides step-by-step instructions for running all types of tests in the application.
+
+### Prerequisites
+
+Before running tests, ensure:
+- ✅ Backend server is running on `http://localhost:3001` (for E2E tests)
+- ✅ Frontend server is running on `http://localhost:5173` (dev) or `http://localhost` (prod) (for E2E tests)
+- ✅ Database is set up and migrations are run (for E2E tests)
+
+### Step 1: Backend Unit Tests
+
+Run unit tests for the backend service layer, repositories, and controllers.
+
+**Location:** `backend/src/`
+
+**Run tests:**
 ```bash
 cd backend
 npm test
 ```
 
-### Frontend Tests
+**Run tests in watch mode:**
+```bash
+cd backend
+npm run test:watch
+```
+
+**Run tests with coverage:**
+```bash
+cd backend
+npm run test:coverage
+```
+
+### Step 2: Frontend Unit Tests
+
+Run unit tests for React components and hooks.
+
+**Location:** `frontend/src/`
+
+**Run tests:**
 ```bash
 cd frontend
 npm test
 ```
 
-### End-to-End (E2E) Tests with Playwright
-
-E2E tests are located in the `tests/e2e/` directory and cover CRUD workflows, form validation, and error handling scenarios.
-
-#### Prerequisites
-
-Before running E2E tests, ensure:
-1. Backend server is running on `http://localhost:3001`
-2. Frontend server is running on `http://localhost:5173` (dev) or `http://localhost` (prod)
-3. Database is set up and migrations are run
-
-#### Installation
-
-Install Playwright dependencies:
+**Run tests in watch mode:**
 ```bash
-npm install
+cd frontend
+npm run test:watch
 ```
 
-Install Playwright browsers (first time only):
+**Run tests with coverage:**
 ```bash
-npx playwright install
+cd frontend
+npm run test:coverage
 ```
+
+### Step 3: End-to-End (E2E) Tests with Playwright
+
+E2E tests verify complete user workflows including CRUD operations, form validation, and error handling.
+
+**Location:** `tests/e2e/`
+
+#### Installation (First Time Only)
+
+1. **Install dependencies:**
+   ```bash
+   npm install
+   ```
+
+2. **Install Playwright browsers:**
+   ```bash
+   npx playwright install
+   ```
 
 #### Running E2E Tests
 
@@ -561,17 +777,17 @@ npx playwright install
 npm run test:e2e
 ```
 
-**Run with Playwright UI (interactive mode):**
+**Run with Playwright UI (interactive mode - recommended for debugging):**
 ```bash
 npm run test:e2e:ui
 ```
 
-**Run in headed mode (see browser):**
+**Run in headed mode (see browser window):**
 ```bash
 npm run test:e2e:headed
 ```
 
-**Run in debug mode:**
+**Run in debug mode (step through tests):**
 ```bash
 npm run test:e2e:debug
 ```
@@ -583,7 +799,9 @@ npm run test:e2e:report
 
 #### Test Structure
 
-- `tests/e2e/crud/` - CRUD workflow tests
+The E2E tests are organized as follows:
+
+- `tests/e2e/crud/` - Complete CRUD workflow tests
 - `tests/e2e/validation/` - Form validation tests
 - `tests/e2e/error-handling/` - Error handling scenarios
 - `tests/e2e/helpers/` - Page objects and test utilities
@@ -592,9 +810,73 @@ npm run test:e2e:report
 #### Test Coverage
 
 The E2E tests cover:
+
 - **CRUD Workflows**: Create, Read, Update, Delete operations
 - **Form Validation**: Required fields, email format, field length limits
 - **Error Handling**: API errors, network failures, duplicate emails, invalid operations
+
+### Quick Test Commands Reference
+
+| Test Type | Command | Location |
+|-----------|---------|----------|
+| Backend Unit Tests | `cd backend && npm test` | `backend/` |
+| Frontend Unit Tests | `cd frontend && npm test` | `frontend/` |
+| E2E Tests | `npm run test:e2e` | Root directory |
+| E2E Tests (UI) | `npm run test:e2e:ui` | Root directory |
+| E2E Tests (Headed) | `npm run test:e2e:headed` | Root directory |
+| E2E Tests (Debug) | `npm run test:e2e:debug` | Root directory |
+
+## AI-Assisted Development Workflow
+
+This project was developed using AI-assisted coding tools (specifically Cursor IDE with Composer) to accelerate development while maintaining code quality and best practices. The AI workflow involved:
+
+### Development Process
+
+1. **Architecture Planning**
+   - AI-assisted in designing the clean architecture with separation of concerns
+   - Repository pattern implementation for data access layer
+   - Service layer for business logic separation
+   - Controller layer for HTTP request handling
+
+2. **Code Generation**
+   - Type-safe TypeScript interfaces and types generated with AI assistance
+   - Database migrations created with proper naming conventions and indexes
+   - React components structured with presentation/logic separation
+   - Custom hooks for data fetching and mutations
+
+3. **Code Review & Refinement**
+   - AI-assisted code review for type safety and best practices
+   - Import statement validation and correction
+   - Error handling patterns consistency across the codebase
+   - Performance optimization suggestions (React.memo, useMemo, useCallback)
+
+4. **Testing Implementation**
+   - Unit tests for service layer business logic
+   - E2E test scenarios for CRUD workflows
+   - Test data fixtures and page object patterns
+   - Test coverage validation
+
+5. **Documentation**
+   - README.md generation with comprehensive setup instructions
+   - API documentation with Swagger/OpenAPI
+   - Code comments and inline documentation
+   - Docker configuration and environment setup guides
+
+### Benefits of AI-Assisted Development
+
+- **Faster Development**: Rapid prototyping and implementation of features
+- **Consistency**: Uniform code patterns and architecture across the codebase
+- **Type Safety**: Comprehensive TypeScript type definitions
+- **Best Practices**: Adherence to industry standards and clean code principles
+- **Documentation**: Comprehensive documentation generated alongside code
+
+### Quality Assurance
+
+All AI-generated code was:
+- Reviewed for correctness and adherence to requirements
+- Tested with unit and E2E tests
+- Validated for type safety and error handling
+- Optimized for performance and maintainability
 
 ## Type Safety
 
@@ -707,6 +989,128 @@ FRONTEND_PORT=80
 3. Default values in code (lowest priority)
 
 The Dockerfiles will copy `.env` files if they exist using `COPY .env* ./`, but docker-compose.yml environment variables take precedence.
+
+---
+
+## Jenkins CI/CD Server
+
+### 🚀 How to Start Jenkins Server
+
+Jenkins is configured to run in Docker with Docker CLI support for building Docker images.
+
+#### Prerequisites
+
+- Docker and Docker Compose installed
+- Docker Desktop running (on Windows/Mac)
+
+#### Step 1: Build Jenkins Image
+
+```bash
+# Build the custom Jenkins image with Docker CLI support
+docker-compose -f docker-compose.jenkins.yml build
+```
+
+**Note:** This only needs to be done once, or when the Jenkins Dockerfile changes.
+
+#### Step 2: Start Jenkins Server
+
+```bash
+# Start Jenkins in detached mode
+docker-compose -f docker-compose.jenkins.yml up -d
+```
+
+#### Step 3: Access Jenkins
+
+- **Jenkins Web UI**: http://localhost:8080
+- **Jenkins Agent Port**: 50000 (for agent communication)
+
+#### Step 4: Get Initial Admin Password
+
+```bash
+# Get the initial admin password
+docker exec jenkins_server cat /var/jenkins_home/secrets/initialAdminPassword
+```
+
+Copy the password and use it when you first access Jenkins at http://localhost:8080.
+
+#### Step 5: Configure Jenkins
+
+1. **Unlock Jenkins**: Enter the initial admin password from Step 4
+2. **Install Plugins**: Choose "Install suggested plugins" or customize
+3. **Create Admin User**: Set up your admin account
+4. **Configure Docker Hub Credentials**:
+   - Go to **Manage Jenkins** → **Credentials** → **System** → **Global credentials**
+   - Add new credentials with ID: `dockerhub-credentials`
+   - Add your Docker Hub username and password/token
+
+#### Step 6: Create Pipeline Job
+
+1. **Create New Item**: Click "New Item" on Jenkins dashboard
+2. **Choose Pipeline**: Select "Pipeline" as the job type
+3. **Configure Pipeline**:
+   - **Definition**: Pipeline script from SCM
+   - **SCM**: Git
+   - **Repository URL**: Your repository URL
+   - **Script Path**: `Jenkinsfile` (default)
+4. **Save and Build**: Click "Save" then "Build Now"
+
+### Jenkins Management Commands
+
+```bash
+# Check Jenkins status
+docker-compose -f docker-compose.jenkins.yml ps
+
+# View Jenkins logs
+docker-compose -f docker-compose.jenkins.yml logs -f jenkins
+
+# Stop Jenkins
+docker-compose -f docker-compose.jenkins.yml down
+
+# Stop and remove volumes (⚠️ removes all Jenkins data)
+docker-compose -f docker-compose.jenkins.yml down -v
+
+# Restart Jenkins
+docker-compose -f docker-compose.jenkins.yml restart
+```
+
+### Verify Docker Integration
+
+To verify that Jenkins can build Docker images:
+
+```bash
+# Check Docker version inside Jenkins container
+docker exec jenkins_server docker --version
+
+# Check if Jenkins can see Docker containers
+docker exec jenkins_server docker ps
+```
+
+### Jenkins Features
+
+- ✅ **Docker CLI Support** - Can build Docker images from pipelines
+- ✅ **Docker Socket Access** - Access to host Docker daemon
+- ✅ **Persistent Storage** - Jenkins data persisted in Docker volume
+- ✅ **Health Checks** - Automatic health monitoring
+- ✅ **CI/CD Pipeline** - Ready to use with `Jenkinsfile` in repository
+
+### Troubleshooting
+
+**Jenkins won't start:**
+- Check Docker Desktop is running
+- Verify port 8080 is not in use: `netstat -an | grep 8080`
+- Check logs: `docker-compose -f docker-compose.jenkins.yml logs`
+
+**Docker commands fail in Jenkins:**
+- Verify Docker socket is accessible: `docker exec jenkins_server docker ps`
+- Check Jenkins container has proper permissions
+- Ensure Docker Desktop is running
+
+**Can't access Jenkins web UI:**
+- Verify container is running: `docker ps | grep jenkins`
+- Check port mapping: `docker port jenkins_server`
+- Try accessing http://localhost:8080/login directly
+
+---
 
 ## Troubleshooting
 

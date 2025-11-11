@@ -1,4 +1,4 @@
-import React, { useCallback, useMemo, useEffect } from 'react';
+import React, { useCallback, useMemo, useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { toast } from 'react-toastify';
@@ -17,6 +17,7 @@ import {
 import { useCreateCustomer, useUpdateCustomer } from '../../hooks';
 import { CustomerAccountFormData, customerAccountSchema } from '../../utils/validation';
 import { CustomerAccount } from '../../types/CustomerAccount';
+import { BackdropLoader } from '../shared';
 
 interface CustomerFormModalProps {
   open: boolean;
@@ -35,6 +36,7 @@ export const CustomerFormModal: React.FC<CustomerFormModalProps> = ({
   onSuccess,
   customer,
 }) => {
+  const [submittingImmediate, setSubmittingImmediate] = useState(false);
   const isEditMode = !!customer;
   const { createCustomer, loading: createLoading } = useCreateCustomer();
   const { updateCustomer, loading: updateLoading } = useUpdateCustomer();
@@ -43,12 +45,12 @@ export const CustomerFormModal: React.FC<CustomerFormModalProps> = ({
   const {
     register,
     handleSubmit,
-    formState: { errors },
+    formState: { errors, isSubmitting },
     reset,
     trigger,
   } = useForm<CustomerAccountFormData>({
     resolver: zodResolver(customerAccountSchema),
-    mode: 'onBlur',
+    mode: 'onSubmit',
     reValidateMode: 'onChange',
     shouldFocusError: true,
     criteriaMode: 'all',
@@ -175,6 +177,8 @@ export const CustomerFormModal: React.FC<CustomerFormModalProps> = ({
         }
       } catch (error) {
         toast.error(error instanceof Error ? error.message : 'An error occurred');
+      } finally {
+        setSubmittingImmediate(false);
       }
     },
     [isEditMode, customer, createCustomer, updateCustomer, onSuccess, onClose, reset]
@@ -187,21 +191,20 @@ export const CustomerFormModal: React.FC<CustomerFormModalProps> = ({
 
   return (
     <Dialog open={open} onClose={handleClose} maxWidth="md" fullWidth>
+      <BackdropLoader open={loading || isSubmitting || submittingImmediate} message={isEditMode ? 'Updating customer...' : 'Creating customer...'} />
       <DialogTitle>
         <Typography variant="h6" component="div">
           {isEditMode ? 'Edit Customer Account' : 'Create New Customer Account'}
         </Typography>
       </DialogTitle>
       <Divider />
-      <Box component="form" onSubmit={handleSubmit(onSubmit)}>
+      <Box component="form" onSubmit={handleSubmit(onSubmit)} noValidate>
         <DialogContent>
           <Box component="div" sx={{ mt: 2 }}>
             <Grid container spacing={2}>
               <Grid item xs={12} sm={6}>
                 <TextField
-                  {...register('first_name', {
-                    onBlur: () => trigger('first_name'),
-                  })}
+                  {...register('first_name', { onBlur: () => trigger('first_name') })}
                   label="First Name"
                   fullWidth
                   required
@@ -211,9 +214,7 @@ export const CustomerFormModal: React.FC<CustomerFormModalProps> = ({
               </Grid>
               <Grid item xs={12} sm={6}>
                 <TextField
-                  {...register('last_name', {
-                    onBlur: () => trigger('last_name'),
-                  })}
+                  {...register('last_name', { onBlur: () => trigger('last_name') })}
                   label="Last Name"
                   fullWidth
                   required
@@ -223,9 +224,7 @@ export const CustomerFormModal: React.FC<CustomerFormModalProps> = ({
               </Grid>
               <Grid item xs={12}>
                 <TextField
-                  {...register('email', {
-                    onBlur: () => trigger('email'),
-                  })}
+                  {...register('email', { onBlur: () => trigger('email') })}
                   label="Email"
                   type="email"
                   fullWidth
@@ -289,8 +288,13 @@ export const CustomerFormModal: React.FC<CustomerFormModalProps> = ({
           <Button onClick={handleClose} disabled={loading}>
             Cancel
           </Button>
-          <Button type="submit" variant="contained" disabled={loading}>
-            {loading ? 'Saving...' : isEditMode ? 'Update' : 'Create'}
+          <Button
+            type="submit"
+            variant="contained"
+            disabled={loading || isSubmitting}
+            onClick={() => setSubmittingImmediate(true)}
+          >
+            {loading || isSubmitting || submittingImmediate ? 'Saving...' : isEditMode ? 'Update' : 'Create'}
           </Button>
         </DialogActions>
       </Box>

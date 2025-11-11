@@ -7,7 +7,7 @@ import { Add as AddIcon } from '@mui/icons-material';
 import { CustomerTable } from './CustomerTable';
 import { CustomerFormModal } from './CustomerFormModal';
 import { CustomerViewModal } from './CustomerViewModal';
-import { LoadingSpinner, ErrorDisplay } from '../shared';
+import { LoadingSpinner, ErrorDisplay, BackdropLoader } from '../shared';
 import { useCustomers, useDeleteCustomer } from '../../hooks';
 import { CustomerAccount } from '../../types/CustomerAccount';
 
@@ -17,7 +17,7 @@ import { CustomerAccount } from '../../types/CustomerAccount';
  */
 export const CustomerList: React.FC = () => {
   const { customers, loading, error, refetch } = useCustomers();
-  const { deleteCustomer } = useDeleteCustomer();
+  const { deleteCustomer, loading: deleteLoading } = useDeleteCustomer();
   const [formModalOpen, setFormModalOpen] = useState(false);
   const [viewModalOpen, setViewModalOpen] = useState(false);
   const [selectedCustomer, setSelectedCustomer] = useState<CustomerAccount | null>(null);
@@ -81,16 +81,9 @@ export const CustomerList: React.FC = () => {
     setSelectedCustomer(null);
   }, []);
 
-  if (loading) {
-    return <LoadingSpinner message="Loading customer accounts..." />;
-  }
-
-  if (error) {
-    return <ErrorDisplay message={error} />;
-  }
-
   return (
     <Container maxWidth="xl" sx={{ py: 4 }}>
+      <BackdropLoader open={deleteLoading} message="Deleting customer..." />
       <Paper elevation={3} sx={{ p: 3 }}>
         <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 3 }}>
           <Typography variant="h4" component="h1" fontWeight="bold">
@@ -106,12 +99,18 @@ export const CustomerList: React.FC = () => {
           </Button>
         </Box>
 
-        <CustomerTable
-          customers={customers}
-          onEdit={handleEdit}
-          onDelete={handleDelete}
-          onView={handleView}
-        />
+        {error ? (
+          <ErrorDisplay message={error} />
+        ) : loading ? (
+          <LoadingSpinner message="Loading customer accounts..." />
+        ) : (
+          <CustomerTable
+            customers={customers}
+            onEdit={handleEdit}
+            onDelete={handleDelete}
+            onView={handleView}
+          />
+        )}
       </Paper>
 
       <CustomerFormModal

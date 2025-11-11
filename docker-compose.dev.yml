@@ -51,7 +51,7 @@ services:
         condition: service_healthy
     networks:
       - app-network-dev
-    command: /app/start-dev.sh
+    command: ["sh", "/app/start-dev.sh"]
 
   frontend:
     build:
